@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evalops"
+version = "0.1.0"
+description = "A reliability harness for LLM features: datasets, scorers (incl. LLM-judge and execution-based), guardrails, regression-gated CI, and a trace report. The thing you build to PROVE an AI deployment works."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Sunny" }]
+keywords = ["llm", "evaluation", "evals", "guardrails", "ci", "reliability", "forward-deployed"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+judge = ["openai"]
+sql = ["duckdb"]
+dev = ["pytest", "pyyaml", "duckdb"]
+
+[project.urls]
+Homepage = "https://github.com/sani-savaliya/evalops"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evalops"]

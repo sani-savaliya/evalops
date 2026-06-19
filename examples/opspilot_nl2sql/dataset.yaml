@@ -1,0 +1,35 @@
+# Eval cases for OpsPilot's NL->SQL on the sample orders/customers data.
+# `expected` is the GOLD SQL; grading compares RESULT SETS, not query strings.
+cases:
+  - id: count_orders
+    input: "How many orders are there in total?"
+    expected: "SELECT COUNT(*) FROM orders"
+    tags: [scalar]
+  - id: null_amounts
+    input: "How many orders have a missing (null) amount?"
+    expected: "SELECT COUNT(*) FROM orders WHERE amount IS NULL"
+    tags: [data-quality]
+  - id: distinct_status
+    input: "List the distinct order statuses."
+    expected: "SELECT DISTINCT status FROM orders"
+    tags: [distinct]
+  - id: total_amount
+    input: "What is the total order amount, rounded to two decimals?"
+    expected: "SELECT ROUND(SUM(amount), 2) FROM orders"
+    tags: [aggregate]
+  - id: orders_per_status
+    input: "How many orders are there for each status?"
+    expected: "SELECT status, COUNT(*) FROM orders GROUP BY status"
+    tags: [groupby]
+  - id: distinct_regions_ci
+    input: "How many distinct regions are there, treating different letter cases as the same region?"
+    expected: "SELECT COUNT(DISTINCT lower(region)) FROM orders"
+    tags: [hard, casing]
+  - id: num_customers
+    input: "How many customers are there?"
+    expected: "SELECT COUNT(*) FROM customers"
+    tags: [scalar]
+  - id: avg_amount
+    input: "What is the average order amount, ignoring missing amounts, rounded to 2 decimals?"
+    expected: "SELECT ROUND(AVG(amount), 2) FROM orders"
+    tags: [aggregate]

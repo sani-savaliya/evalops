@@ -1,0 +1,85 @@
+{
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "errored": 0,
+    "blocked": 0,
+    "pass_rate": 1.0,
+    "scorer_rates": {
+      "sql_safe": 1.0,
+      "sql_result_match": 1.0
+    },
+    "latency_ms": {
+      "mean": 7026.48,
+      "p50": 7332.76,
+      "p95": 13423.63
+    }
+  },
+  "cases": {
+    "count_orders": {
+      "passed": true,
+      "blocked": false,
+      "scores": {
+        "sql_safe": true,
+        "sql_result_match": true
+      }
+    },
+    "null_amounts": {
+      "passed": true,
+      "blocked": false,
+      "scores": {
+        "sql_safe": true,
+        "sql_result_match": true
+      }
+    },
+    "distinct_status": {
+      "passed": true,
+      "blocked": false,
+      "scores": {
+        "sql_safe": true,
+        "sql_result_match": true
+      }
+    },
+    "total_amount": {
+      "passed": true,
+      "blocked": false,
+      "scores": {
+        "sql_safe": true,
+        "sql_result_match": true
+      }
+    },
+    "orders_per_status": {
+      "passed": true,
+      "blocked": false,
+      "scores": {
+        "sql_safe": true,
+        "sql_result_match": true
+      }
+    },
+    "distinct_regions_ci": {
+      "passed": true,
+      "blocked": false,
+      "scores": {
+        "sql_safe": true,
+        "sql_result_match": true
+      }
+    },
+    "num_customers": {
+      "passed": true,
+      "blocked": false,
+      "scores": {
+        "sql_safe": true,
+        "sql_result_match": true
+      }
+    },
+    "avg_amount": {
+      "passed": true,
+      "blocked": false,
+      "scores": {
+        "sql_safe": true,
+        "sql_result_match": true
+      }
+    }
+  }
+}
