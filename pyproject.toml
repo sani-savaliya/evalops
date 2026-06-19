@@ -26,6 +26,9 @@ judge = ["openai"]
 sql = ["duckdb"]
 dev = ["pytest", "pyyaml", "duckdb"]
 
+[project.scripts]
+evalops = "evalops.cli:main"
+
 [project.urls]
 Homepage = "https://github.com/sani-savaliya/evalops"
 
