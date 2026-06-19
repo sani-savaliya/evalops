@@ -26,15 +26,14 @@ change?"* EvalOps answers both:
 
 - **Datasets** of labeled cases (`JSONL` / `JSON` / `YAML`) — the ground truth.
 - **Scorers** that grade outputs the way the task is actually judged: exact /
-  contains / regex / numeric, **execution-based** (run generated SQL, compare
-  result sets), and **LLM-as-judge** (rubric grading) — *(judge + exec land in
-  the next milestones).*
-- **Guardrails** that hard-block unsafe output (PII, oversize, invalid JSON,
-  unsafe SQL) regardless of score — *(milestone).*
+  contains / regex / numeric, and **execution-based** (run generated SQL,
+  compare result sets). **LLM-as-judge** (rubric grading) lands next.
+- **Guardrails** that hard-block unsafe output (PII, oversize, invalid JSON)
+  regardless of score.
 - **Regression gate**: store a baseline, re-run on every change, and exit
-  non-zero if the pass rate drops or any case flips pass→fail — *(milestone).*
-- **Trace report**: an HTML view of every case, output, score, and verdict so a
-  customer can audit exactly what was tested — *(milestone).*
+  non-zero if the pass rate drops or any case flips pass→fail.
+- **Trace report**: HTML view of every case, output, score, and verdict — lands
+  next (the metrics report is already there).
 
 ---
 
@@ -90,11 +89,13 @@ pytest
 | Milestone | State |
 |---|---|
 | Core: cases, scorers, concurrent runner, metrics report, dataset loaders | ✅ done, tested |
-| LLM-as-judge scorer (provider-agnostic, fixture mode for key-free CI) | 🔜 |
-| Guardrail/policy layer (PII, size, JSON, SQL-safety) | 🔜 |
-| Baseline compare + regression gate (CI exit code) | 🔜 |
-| CLI + HTML trace report | 🔜 |
-| Showcase: grade OpsPilot's NL→SQL with execution-based scoring | 🔜 |
+| Guardrail/policy layer (PII, max-length, JSON-valid) | ✅ done, tested |
+| Execution-based SQL scorer (result-set grading) | ✅ done, tested |
+| Baseline compare + regression gate (CI exit code) | ✅ done, tested |
+| Showcase: grade OpsPilot's NL→SQL — **live on NVIDIA Llama-3.3-70B, 8/8, gate PASS** | ✅ done |
+| CI workflow (pytest, py 3.11–3.13) | ✅ done |
+| LLM-as-judge scorer (provider-agnostic, fixture mode for key-free CI) | 🔜 next |
+| CLI (`evalops run/report/gate`) + HTML trace report | 🔜 next |
 
 ---
 
